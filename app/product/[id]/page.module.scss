@@ -1,0 +1,61 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.wrapper {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: minmax(280px, 1fr) minmax(280px, 1fr);
+
+  @include respond(md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gallery {
+  @include card;
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.mainImage {
+  background: #f1f5f9;
+  border-radius: $radius-md;
+  padding: 1rem;
+}
+
+.thumbList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 0.5rem;
+
+  img {
+    border-radius: $radius-sm;
+    background: #f1f5f9;
+    padding: 0.35rem;
+  }
+}
+
+.details {
+  @include card;
+  padding: 2rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.price {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: $color-primary;
+}
+
+.meta {
+  display: grid;
+  gap: 0.35rem;
+  color: $color-muted;
+
+  a {
+    color: $color-primary;
+    font-weight: 600;
+  }
+}

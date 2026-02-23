@@ -1,0 +1,54 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.header {
+  background: $color-surface;
+  border-bottom: 1px solid $color-border;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 0 0.75rem;
+  gap: 1.5rem;
+
+  @include respond(sm) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: $color-primary;
+}
+
+.nav {
+  display: flex;
+  gap: 1rem;
+  font-weight: 600;
+  color: $color-text;
+}
+
+.cartLink {
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  background: $color-accent;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15rem 0.4rem;
+  border-radius: 10px;
+  min-width: 18px;
+  text-align: center;
+}

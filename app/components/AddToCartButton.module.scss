@@ -1,0 +1,25 @@
+@use "../styles/variables" as *;
+
+.wrapper {
+  display: grid;
+  gap: 0.5rem;
+
+  button {
+    border: none;
+    background: $color-accent;
+    color: white;
+    padding: 0.85rem 1.5rem;
+    border-radius: $radius-sm;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:hover {
+      background: darken($color-accent, 8%);
+    }
+  }
+
+  span {
+    font-size: 0.9rem;
+    color: $color-muted;
+  }
+}

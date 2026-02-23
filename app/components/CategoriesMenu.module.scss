@@ -1,0 +1,33 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.menu {
+  @include card;
+  padding: 1.5rem;
+  display: grid;
+  gap: 1rem;
+
+  h2 {
+    font-size: 1.1rem;
+  }
+
+  ul {
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  a {
+    display: block;
+    padding: 0.45rem 0.75rem;
+    border-radius: $radius-sm;
+    background: $color-primary-soft;
+    color: $color-primary;
+    font-weight: 600;
+  }
+}
+
+.activeLink {
+  background: $color-primary !important;
+  color: white !important;
+}

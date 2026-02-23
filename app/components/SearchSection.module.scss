@@ -1,0 +1,77 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.search {
+  @include card;
+  padding: 1.5rem;
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  input {
+    border-radius: $radius-sm;
+    border: 1px solid $color-border;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+  }
+
+  button {
+    border: none;
+    background: $color-primary;
+    color: white;
+    padding: 0 1.5rem;
+    border-radius: $radius-sm;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background: darken($color-primary, 8%);
+    }
+  }
+
+  @include respond(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.results {
+  @include grid(200px);
+  margin-top: 1rem;
+}
+
+.card {
+  @include card;
+  padding: 0.75rem;
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+
+  h4 {
+    font-size: 0.95rem;
+    margin-bottom: 0.2rem;
+  }
+
+  span {
+    font-weight: 700;
+    color: $color-primary;
+  }
+}
+
+.thumb {
+  background: #f1f5f9;
+  border-radius: $radius-sm;
+  padding: 0.5rem;
+}
+
+.error {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.empty {
+  color: $color-muted;
+}

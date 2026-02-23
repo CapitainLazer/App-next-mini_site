@@ -1,0 +1,11 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.wrapper {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.hint {
+  color: $color-muted;
+}

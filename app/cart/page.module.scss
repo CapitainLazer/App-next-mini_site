@@ -1,0 +1,216 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.main {
+  .container {
+    display: grid;
+    gap: 2rem;
+  }
+}
+
+.empty {
+  text-align: center;
+  padding: 4rem 0;
+
+  h1 {
+    margin-bottom: 1rem;
+  }
+
+  p {
+    color: $color-muted;
+    margin-bottom: 2rem;
+  }
+}
+
+.backLink {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: $color-primary;
+  color: white;
+  border-radius: $radius-sm;
+  font-weight: 600;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  @include respond(sm) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.clearBtn {
+  border: 1px solid $color-border;
+  background: transparent;
+  padding: 0.5rem 1rem;
+  border-radius: $radius-sm;
+  font-weight: 600;
+  cursor: pointer;
+  color: $color-muted;
+
+  &:hover {
+    background: #f1f5f9;
+  }
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr minmax(280px, 340px);
+  gap: 2rem;
+
+  @include respond(md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.items {
+  display: grid;
+  gap: 1rem;
+}
+
+.item {
+  @include card;
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: 120px 1fr auto auto auto;
+  gap: 1rem;
+  align-items: center;
+
+  @include respond(md) {
+    grid-template-columns: 80px 1fr;
+    grid-template-rows: auto auto auto;
+  }
+}
+
+.thumb {
+  background: #f1f5f9;
+  border-radius: $radius-sm;
+  padding: 0.5rem;
+  display: grid;
+  place-items: center;
+}
+
+.details {
+  h3 {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+  }
+
+  @include respond(md) {
+    grid-column: 2 / 3;
+  }
+}
+
+.price {
+  font-weight: 700;
+  color: $color-primary;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  button {
+    border: 1px solid $color-border;
+    background: white;
+    width: 28px;
+    height: 28px;
+    border-radius: $radius-sm;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: grid;
+    place-items: center;
+
+    &:hover {
+      background: #f1f5f9;
+    }
+  }
+
+  span {
+    min-width: 30px;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  @include respond(md) {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+  }
+}
+
+.subtotal {
+  font-weight: 700;
+  font-size: 1.1rem;
+
+  @include respond(md) {
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+    text-align: right;
+  }
+}
+
+.remove {
+  border: none;
+  background: transparent;
+  color: $color-muted;
+  cursor: pointer;
+  font-size: 1.3rem;
+
+  &:hover {
+    color: #dc2626;
+  }
+
+  @include respond(md) {
+    grid-column: 2 / 3;
+    grid-row: 3 / 4;
+    justify-self: end;
+  }
+}
+
+.summary {
+  @include card;
+  padding: 1.5rem;
+  display: grid;
+  gap: 1rem;
+  align-self: start;
+
+  h2 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  color: $color-muted;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 0;
+  border-top: 2px solid $color-border;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.checkout {
+  border: none;
+  background: $color-accent;
+  color: white;
+  padding: 0.85rem 1.5rem;
+  border-radius: $radius-sm;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover {
+    background: darken($color-accent, 8%);
+  }
+}
