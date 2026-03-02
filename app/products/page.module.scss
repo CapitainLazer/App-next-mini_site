@@ -1,0 +1,340 @@
+@import '../styles/variables';
+@import '../styles/mixins';
+
+.main {
+  flex: 1;
+  padding: 2rem 1rem;
+
+  @include respond('md') {
+    padding: 3rem 2rem;
+  }
+}
+
+// En-tête
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 2px solid $color-border;
+
+  h1 {
+    margin: 0;
+  }
+}
+
+.title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: $color-text;
+}
+
+.subtitle {
+  color: $color-muted;
+  font-size: 0.95rem;
+  margin: 0.5rem 0 0 0;
+}
+
+// Filtres horizontaux en haut
+.filtersTop {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+
+  @include respond('md') {
+    flex-wrap: nowrap;
+  }
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.75rem 1rem;
+  border: 2px solid $color-border;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: all 0.2s ease;
+
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+    box-shadow: 0 0 0 3px rgba($color-primary, 0.1);
+  }
+
+  &::placeholder {
+    color: $color-muted;
+  }
+}
+
+// Layout principal
+.layoutMain {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+
+  @include respond('md') {
+    grid-template-columns: 280px 1fr;
+  }
+}
+
+// Sidebar des filtres
+.sidebar {
+  @include respond('md') {
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+  }
+}
+
+.filtersCard {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.filterHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid $color-border;
+
+  h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: $color-text;
+    margin: 0;
+  }
+}
+
+.resetLink {
+  background: none;
+  border: none;
+  color: $color-primary;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: darken($color-primary, 10%);
+    text-decoration: underline;
+  }
+}
+
+.filterGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  label {
+    font-weight: 600;
+    color: $color-text;
+    font-size: 0.9rem;
+  }
+}
+
+.select {
+  padding: 0.75rem;
+  border: 2px solid $color-border;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: $color-text;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+    box-shadow: 0 0 0 3px rgba($color-primary, 0.1);
+  }
+
+  &:hover {
+    border-color: $color-primary;
+  }
+}
+
+// Sliders
+.priceInputs {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.slider {
+  cursor: pointer;
+  height: 8px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: linear-gradient(to right, $color-primary-soft, $color-accent-soft);
+  border: none;
+  border-radius: 4px;
+  outline: none;
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: $color-primary;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba($color-primary, 0.3);
+
+    &:hover {
+      transform: scale(1.15);
+      box-shadow: 0 4px 12px rgba($color-primary, 0.4);
+    }
+
+    &:active {
+      transform: scale(1.1);
+    }
+  }
+
+  &::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: $color-primary;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba($color-primary, 0.3);
+
+    &:hover {
+      transform: scale(1.15);
+      box-shadow: 0 4px 12px rgba($color-primary, 0.4);
+    }
+
+    &:active {
+      transform: scale(1.1);
+    }
+  }
+}
+
+// Conteneur produits
+.productsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.5rem;
+
+  @include respond('md') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond('lg') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// Pagination
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid $color-border;
+}
+
+.paginationBtn {
+  padding: 0.75rem 1.5rem;
+  background: $color-primary;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: darken($color-primary, 10%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba($color-primary, 0.3);
+  }
+
+  &:disabled {
+    background: $color-border;
+    color: $color-muted;
+    cursor: not-allowed;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+}
+
+.pageInfo {
+  font-weight: 600;
+  color: $color-text;
+  min-width: 140px;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+// État vide
+.noResults {
+  text-align: center;
+  padding: 3rem;
+  background: $color-bg;
+  border: 2px dashed $color-border;
+  border-radius: 12px;
+  margin: 2rem 0;
+
+  p {
+    color: $color-muted;
+    font-size: 1.1rem;
+    margin: 0 0 1.5rem 0;
+  }
+}
+
+// Chargement
+.loadingContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.loading {
+  text-align: center;
+  color: $color-muted;
+  font-size: 1.1rem;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+}

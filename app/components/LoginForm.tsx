@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useAuth } from "../context/AuthContext";
 import styles from "./LoginForm.module.scss";
 
 // Composant client : connexion utilisateur via l'API DummyJSON.
@@ -10,6 +12,8 @@ export default function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const { login } = useAuth();
+  const router = useRouter();
 
   const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -29,10 +33,16 @@ export default function LoginForm() {
         throw new Error(data.message || "Identifiants invalides");
       }
 
-      setMessage(
-        `Connecté : ${data.firstName || ""} ${data.lastName || ""}`.trim() ||
-          "Connexion réussie"
-      );
+      login({
+        id: data.id,
+        username: data.username,
+        firstName: data.firstName,
+        lastName: data.lastName,
+        email: data.email,
+      });
+
+      setMessage("Connexion réussie ! Redirection...");
+      setTimeout(() => router.push("/"), 1000);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Erreur inconnue");
     } finally {

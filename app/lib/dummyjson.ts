@@ -69,7 +69,7 @@ export async function getCategories(): Promise<Category[]> {
     .filter((item) => item.slug.length > 0 && item.name.length > 0);
 }
 
-export async function getProducts(limit = 10): Promise<ProductsResponse> {
+export async function getProducts(limit = 999): Promise<ProductsResponse> {
   return fetchJson<ProductsResponse>(`/products?limit=${limit}`);
 }
 

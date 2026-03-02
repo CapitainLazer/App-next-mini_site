@@ -3,7 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { useCart } from "../context/CartContext";
+import { useAuth } from "../context/AuthContext";
 import { Product } from "../lib/dummyjson";
 import styles from "./ProductCard.module.scss";
 
@@ -11,9 +13,15 @@ import styles from "./ProductCard.module.scss";
 export default function ProductCard({ product }: { product: Product }) {
   const [added, setAdded] = useState(false);
   const { addItem } = useCart();
+  const { isAuthenticated } = useAuth();
+  const router = useRouter();
 
   const handleQuickAdd = (e: React.MouseEvent) => {
     e.preventDefault();
+    if (!isAuthenticated) {
+      router.push("/login?redirect=/");
+      return;
+    }
     addItem(product);
     setAdded(true);
     setTimeout(() => setAdded(false), 1500);
@@ -34,6 +42,12 @@ export default function ProductCard({ product }: { product: Product }) {
         <h3>
           <Link href={`/product/${product.id}`}>{product.title}</Link>
         </h3>
+        <div className={styles.rating}>
+          <span className={styles.stars}>
+            {'⭐'.repeat(Math.round(product.rating))}
+          </span>
+          <span className={styles.ratingValue}>{product.rating.toFixed(1)}</span>
+        </div>
         <div className={styles.footer}>
           <p className={styles.price}>{product.price} €</p>
           <button

@@ -33,6 +33,25 @@
   gap: 1rem;
   font-weight: 600;
   color: $color-text;
+  align-items: center;
+}
+
+.username {
+  color: $color-primary;
+}
+
+.logoutBtn {
+  border: 1px solid $color-border;
+  background: transparent;
+  padding: 0.4rem 0.8rem;
+  border-radius: $radius-sm;
+  font-weight: 600;
+  cursor: pointer;
+  color: $color-text;
+
+  &:hover {
+    background: #f1f5f9;
+  }
 }
 
 .cartLink {

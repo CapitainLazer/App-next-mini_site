@@ -49,11 +49,18 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
         <section className={styles.details}>
           <h1>{product.title}</h1>
-          <p>{product.description}</p>
+          <div className={styles.rating}>
+            <span className={styles.stars}>
+              {'⭐'.repeat(Math.round(product.rating))}
+            </span>
+            <span className={styles.ratingValue}>
+              {product.rating.toFixed(1)} / 5
+            </span>
+          </div>
+          <p className={styles.description}>{product.description}</p>
           <p className={styles.price}>{product.price} €</p>
           <div className={styles.meta}>
-            <span>Note : {product.rating} / 5</span>
-            <span>Stock : {product.stock}</span>
+            <span>Stock : {product.stock} unités</span>
             <span>
               Catégorie :{" "}
               <a href={`/category/${encodeURIComponent(product.category)}`}>

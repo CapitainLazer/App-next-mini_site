@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { useCart } from "../context/CartContext";
+import { useAuth } from "../context/AuthContext";
 import { Product } from "../lib/dummyjson";
 import styles from "./AddToCartButton.module.scss";
 
@@ -9,8 +11,14 @@ import styles from "./AddToCartButton.module.scss";
 export default function AddToCartButton({ product }: { product: Product }) {
   const [status, setStatus] = useState<"idle" | "done">("idle");
   const { addItem } = useCart();
+  const { isAuthenticated } = useAuth();
+  const router = useRouter();
 
   const handleAdd = () => {
+    if (!isAuthenticated) {
+      router.push(`/login?redirect=/product/${product.id}`);
+      return;
+    }
     addItem(product);
     setStatus("done");
     setTimeout(() => setStatus("idle"), 2000);

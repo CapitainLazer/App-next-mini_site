@@ -6,6 +6,11 @@
   padding: 1.5rem;
   display: grid;
   gap: 1rem;
+  position: sticky;
+  top: 100px;
+  align-self: start;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
 
   h2 {
     font-size: 1.1rem;
@@ -24,6 +29,11 @@
     background: $color-primary-soft;
     color: $color-primary;
     font-weight: 600;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: darken($color-primary-soft, 5%);
+    }
   }
 }
 
